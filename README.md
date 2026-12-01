@@ -24,10 +24,16 @@ engenharia-ia-aplicada/
 │   ├── 05-mcps-do-zero/                # Servidor MCP construído do zero (tools, resource, prompt)
 │   ├── 06-your-legacy-api-as-mcp/      # API REST legada embrulhada como MCP sem modificá-la
 │   └── 07-api-security-auth-rate-limiting/ # JWT, Service Tokens, RBAC e rate limiting
-└── modulo04-criacao-agentes-autonomos/
-    ├── 01-padroes-de-raciocinio-e-execucao/          # OpsPilot: ReAct, Plan-and-Execute e Reflection (Spec Kit)
-    ├── 02-function-calling-e-tool-use/               # OpsPilot: POST /chat, SQLite, runbook, provedores, MCP e conversa persistente
-    └── 03-memoria-e-reflexao-em-agentes-autonomos/   # OpsPilot: memória semântica com embeddings locais e refletor de aprendizado
+├── modulo04-criacao-agentes-autonomos/
+│   ├── 01-padroes-de-raciocinio-e-execucao/          # OpsPilot: ReAct, Plan-and-Execute e Reflection (Spec Kit)
+│   ├── 02-function-calling-e-tool-use/               # OpsPilot: POST /chat, SQLite, runbook, provedores, MCP e conversa persistente
+│   └── 03-memoria-e-reflexao-em-agentes-autonomos/   # OpsPilot: memória semântica com embeddings locais e refletor de aprendizado
+└── modulo05-ferramentas-de-IA-para-UI-UX/
+    ├── 01-discovery-e-refinamento/       # Prompts versionados: refinamento, Mermaid, UX writing e backlog a partir de feedback
+    ├── 02-prototipacao-e-design-to-code/ # Pix App (Angular 21): design tokens, Figma e Stitch para código, a11y
+    ├── 03-agentes-de-codigo-com-openspec/ # CFP Platform (Nx + NestJS + Angular) implementada por agente via OpenSpec
+    ├── 04-testes-e2e-com-ia/             # Cypress tradicional, cy.prompt e Playwright MCP na mesma tela
+    └── 05-ia-integrada-ao-app/           # Brag-Bot: Angular SSR + flow do Genkit (Gemini) com schema Zod
 ```
 
 ## Módulos
@@ -78,6 +84,18 @@ Construção incremental do **OpsPilot**, um copiloto de plantão / incident com
 | [02-function-calling-e-tool-use](./modulo04-criacao-agentes-autonomos/02-function-calling-e-tool-use/) | Evolução do OpsPilot: endpoint `POST /chat`, persistência real com `node:sqlite`, tool de runbook, tool de status de provedores externos, servidor MCP de operações e conversa persistente (specs 004–008) |
 | [03-memoria-e-reflexao-em-agentes-autonomos](./modulo04-criacao-agentes-autonomos/03-memoria-e-reflexao-em-agentes-autonomos/) | Memória de longo prazo do OpsPilot: embeddings locais (`all-MiniLM-L6-v2`), vector store em SQLite com `remember`/`recall`/`forget` por usuário, memórias injetadas no `/chat`, refletor que aprende fatos duráveis em segundo plano e tool `forget_preference` (specs 009–010) |
 
+### Módulo 05 — Ferramentas de IA para UI/UX
+
+A IA como ferramenta de quem constrói produto digital, acompanhando um produto da ideia à produção: refinamento de requisitos, prototipação e design → código, implementação por agente guiada por spec, testes E2E com IA e, por fim, IA dentro do próprio app. Roteiro completo em [`modulo05-ferramentas-de-IA-para-UI-UX/README.md`](./modulo05-ferramentas-de-IA-para-UI-UX/README.md).
+
+| Projeto | Descrição |
+| ------- | --------- |
+| [01-discovery-e-refinamento](./modulo05-ferramentas-de-IA-para-UI-UX/01-discovery-e-refinamento/) | Prompts versionados (sem app): estressar o requisito do Pix Agendado, fluxo em Mermaid, mensagens de UX writing em JSON e backlog priorizado a partir de feedback bruto com PII |
+| [02-prototipacao-e-design-to-code](./modulo05-ferramentas-de-IA-para-UI-UX/02-prototipacao-e-design-to-code/) | Pix App em Angular 21: design tokens gerados de um briefing, extrato a partir do Figma, comprovante a partir do Google Stitch, modal acessível e Angular CLI MCP |
+| [03-agentes-de-codigo-com-openspec](./modulo05-ferramentas-de-IA-para-UI-UX/03-agentes-de-codigo-com-openspec/) | Plataforma de Call for Papers num monorepo Nx (NestJS + Angular + tipos compartilhados) implementada por um agente a partir de changes OpenSpec |
+| [04-testes-e2e-com-ia](./modulo05-ferramentas-de-IA-para-UI-UX/04-testes-e2e-com-ia/) | Testes E2E da mesma tela com Cypress tradicional (via OpenSpec), `cy.prompt` em linguagem natural e Playwright MCP |
+| [05-ia-integrada-ao-app](./modulo05-ferramentas-de-IA-para-UI-UX/05-ia-integrada-ao-app/) | Brag-Bot: Angular SSR com `POST /api/brag` chamando um flow do Genkit (Gemini 2.5 Flash) com schema Zod; regras do agente em `GEMINI.md` |
+
 ## Stack
 
 - **TensorFlow.js** — redes neurais e sistemas de recomendação no browser e Node.js
@@ -98,6 +116,16 @@ Construção incremental do **OpsPilot**, um copiloto de plantão / incident com
 - **Padrões de raciocínio de agentes** — ReAct (`createReactAgent`), Plan-and-Execute (`StateGraph` planner/executor/replanner) e Reflection (crítico como decorator), comparados em arena e bench
 - **SQLite nativo (`node:sqlite`)** — persistência real do OpsPilot via `DatabaseSync`, sem servidor externo, também usado como vector store (vetores em BLOB, busca por força bruta)
 - **Transformers.js (`@huggingface/transformers`)** — embeddings locais com `all-MiniLM-L6-v2`, sem API key, para a memória semântica de longo prazo
+- **Google AI Studio / Gemini** — playground para prompts estruturados (system instructions, temperature, structured output) e modelo do app do módulo 05
+- **Mermaid.js** — diagramas de fluxo como código, gerados por LLM
+- **Angular 21** — standalone components, signals, `input()`/`output()`, control flow `@if`/`@for`, rotas lazy e SSR (`@angular/ssr`)
+- **Design tokens (CSS Custom Properties)** — design system consumido por componentes gerados por IA; Figma Dev Mode e Google Stitch como entradas de design
+- **Nx + NestJS** — monorepo com API validada por `class-validator` e tipos compartilhados com o front
+- **OpenSpec** — spec-driven leve (change, delta specs, archive) guiando o agente de código por comandos `/opsx:*`
+- **Cypress** — testes E2E tradicionais e em linguagem natural com `cy.prompt`
+- **Playwright MCP** — o agente operando o navegador pela árvore de acessibilidade
+- **Genkit** — flows de IA com schema Zod no servidor, com Developer UI
+- **Angular CLI MCP / `GEMINI.md`** — contexto e regras para o agente de código gerar Angular atual
 
 ## Conceitos de segurança abordados
 

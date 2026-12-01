@@ -33,7 +33,12 @@ O objetivo é que a wiki **funcione sozinha**: quem a lê não precisa abrir o m
 | `modulo02-integracao-apis-llms` | `modulo02-integracao-apis-llms` |
 | `modulo03-mcp-na-pratica` | `modulo03-mcp-na-pratica` |
 | `modulo04-criacao-de-agentes-autonomos-novo` | `modulo04-criacao-agentes-autonomos` |
-| `modulo05+` | ainda não iniciados |
+| `modulo05-ferramentas-de-IA-para-UI-UX` | `modulo05-ferramentas-de-IA-para-UI-UX` |
+| `modulo06+` | ainda não iniciados |
+
+### Módulo 05: unidade N → projeto N
+
+Sem deslocamento: `modulo-0N` do material vira `0N-<slug>` na wiki. O código de cada unidade foi copiado para o projeto (sem `node_modules`), com nomes e identificadores do autor neutralizados. Os projetos 03 e 04 são o mesmo app (o 04 é cópia do 03 + testes E2E). As specs deste módulo são OpenSpec (`openspec/`), não Spec Kit.
 
 ### Módulo 04: numeração deslocada DE PROPÓSITO
 

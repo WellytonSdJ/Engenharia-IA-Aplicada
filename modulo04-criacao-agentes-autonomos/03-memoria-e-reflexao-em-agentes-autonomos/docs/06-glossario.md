@@ -84,4 +84,4 @@ Termos já cobertos no [glossário do projeto 01](../../01-padroes-de-raciocinio
 
 ---
 
-⬅️ Anterior: [05 · Testando memória](./05-testando-memoria.md) · 🗺️ [Trilha de leitura](./00-START-HERE.md#trilha-de-leitura) · **➡️ Próximo passo: veja o [roteiro do módulo](../../README.md#roteiro-do-módulo-orientação-não-implementado-ainda)**
+⬅️ Anterior: [05 · Testando memória](./05-testando-memoria.md) · 🗺️ [Trilha de leitura](./00-START-HERE.md#trilha-de-leitura) · **➡️ Próximo passo: módulo 05, projeto 01, [Por onde começar](../../../modulo05-ferramentas-de-IA-para-UI-UX/01-discovery-e-refinamento/docs/00-START-HERE.md)** (o restante do módulo 04 está no [roteiro do módulo](../../README.md#roteiro-do-módulo-orientação-não-implementado-ainda))
