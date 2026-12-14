@@ -2,7 +2,7 @@
 
 Este projeto adiciona **segurança e governança** ao sistema do projeto anterior (06): autenticação JWT, Service Tokens para acesso máquina-a-máquina, RBAC (controle de acesso por papel/role) e rate limiting. A API legada continua sendo a mesma — o que muda é que agora ela exige autenticação, e o MCP server precisa se autenticar automaticamente.
 
-Os sub-projetos têm sufixo `-z` (`nodejs-fastify-mongodb-crud-z`, `customers-mcp-z`) para diferenciá-los das versões sem segurança do projeto 06.
+Os sub-projetos têm os mesmos nomes do projeto 06 (`nodejs-fastify-mongodb-crud`, `customers-mcp`), mas aqui são as versões com segurança.
 
 ---
 

@@ -9,12 +9,12 @@ Rate limiting é o mecanismo que limita quantas requisições um cliente pode fa
 ## Como está configurado neste projeto
 
 ```javascript
-// nodejs-fastify-mongodb-crud-z/src/config.js
+// nodejs-fastify-mongodb-crud/src/config.js
 export const REQUESTS_PER_MINUTE = 90   // limite por janela de 1 minuto
 ```
 
 ```javascript
-// nodejs-fastify-mongodb-crud-z/src/auth.js
+// nodejs-fastify-mongodb-crud/src/auth.js
 export const rateLimitOptions = {
     max: REQUESTS_PER_MINUTE,     // máximo de requisições por janela
     timeWindow: '1 minute',       // janela de tempo
@@ -33,7 +33,7 @@ O `keyGenerator` é a parte mais importante: ele determina **por quem** o limite
 ## Registro do plugin
 
 ```javascript
-// nodejs-fastify-mongodb-crud-z/src/index.js
+// nodejs-fastify-mongodb-crud/src/index.js
 import fastifyRateLimit from '@fastify/rate-limit'
 
 await fastify.register(fastifyRateLimit, rateLimitOptions)
@@ -48,7 +48,7 @@ await fastify.register(fastifyRateLimit, rateLimitOptions)
 No `CustomerHttpClient`, `#assertOk()` mapeia o status 429 para `RateLimitError`:
 
 ```typescript
-// customers-mcp-z/src/infrastructure/customer-http-client.ts
+// customers-mcp/src/infrastructure/customer-http-client.ts
 async #assertOk(res: Response): Promise<void> {
     if (res.status === 401) throw new UnauthorizedError();
     if (res.status === 403) throw new ForbiddenError();
@@ -80,7 +80,7 @@ async () => {
 ## Como os testes verificam o rate limit
 
 ```typescript
-// customers-mcp-z/tests/tools/customers.test.ts
+// customers-mcp/tests/tools/customers.test.ts
 it('should reach rate limit', async () => {
     let result;
     for (let index = 0; index < 100; index++) {
@@ -104,9 +104,9 @@ O teste faz até 100 chamadas em loop rápido — com limite de 90/min, ele deve
 
 | Conceito | Arquivo | O que observar |
 | --- | --- | --- |
-| Limite configurado | [nodejs-fastify-mongodb-crud-z/src/config.js](../../nodejs-fastify-mongodb-crud-z/src/config.js) | `REQUESTS_PER_MINUTE = 90` |
-| `keyGenerator` por token | [nodejs-fastify-mongodb-crud-z/src/auth.js](../../nodejs-fastify-mongodb-crud-z/src/auth.js) | `rateLimitOptions` com fallback para IP |
-| Registro do plugin | [nodejs-fastify-mongodb-crud-z/src/index.js](../../nodejs-fastify-mongodb-crud-z/src/index.js) | `fastify.register(fastifyRateLimit, rateLimitOptions)` |
+| Limite configurado | [nodejs-fastify-mongodb-crud/src/config.js](../../nodejs-fastify-mongodb-crud/src/config.js) | `REQUESTS_PER_MINUTE = 90` |
+| `keyGenerator` por token | [nodejs-fastify-mongodb-crud/src/auth.js](../../nodejs-fastify-mongodb-crud/src/auth.js) | `rateLimitOptions` com fallback para IP |
+| Registro do plugin | [nodejs-fastify-mongodb-crud/src/index.js](../../nodejs-fastify-mongodb-crud/src/index.js) | `fastify.register(fastifyRateLimit, rateLimitOptions)` |
 | Tratamento de 429 na infra | [src/infrastructure/customer-http-client.ts](../src/infrastructure/customer-http-client.ts) | `#assertOk()` mapeia 429 → `RateLimitError` |
 | Teste de esgotamento | [tests/tools/customers.test.ts](../tests/tools/customers.test.ts) | Loop de 100 chamadas com break no primeiro erro |
 

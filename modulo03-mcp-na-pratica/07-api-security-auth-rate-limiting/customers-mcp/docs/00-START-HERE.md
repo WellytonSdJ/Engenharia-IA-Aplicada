@@ -35,14 +35,14 @@ O foco não é segurança de produção (as credenciais são hardcoded no códig
 ## Mapa do código
 
 ```
-nodejs-fastify-mongodb-crud-z/           ← API legada com segurança adicionada
+nodejs-fastify-mongodb-crud/             ← API legada com segurança adicionada
   src/config.js                          → REQUESTS_PER_MINUTE exportado (usado em auth.js)
   src/db.js                              → conexão MongoDB (igual ao projeto 06)
   src/auth.js                            → JWT, service tokens, RBAC, rateLimitOptions — tudo de auth aqui
   src/index.js                           → Fastify com @fastify/jwt + @fastify/rate-limit registrados;
                                            preHandler: [requireRole('admin')] nas rotas de escrita
 
-customers-mcp-z/                         ← MCP server com autenticação
+customers-mcp/                           ← MCP server com autenticação
   src/domain/customer.ts                 → schemas Zod (igual ao projeto 06)
   src/domain/errors.ts                   → UnauthorizedError, ForbiddenError, RateLimitError
   src/infrastructure/customer-http-client.ts → authHeaders no construtor; #assertOk() privado
@@ -75,22 +75,22 @@ Agente → STDIO → MCP server (SERVICE_TOKEN no env)
 
 ```bash
 # 1. Subir o MongoDB e a API com segurança
-cd nodejs-fastify-mongodb-crud-z
+cd nodejs-fastify-mongodb-crud
 docker compose up -d mongodb
 npm install
 npm start
 
 # 2. Obter um service token para testar manualmente
-bash ../customers-mcp-z/getServiceToken.sh
+bash ../customers-mcp/getServiceToken.sh
 # copia o "Admin Service Token" da saída
 
 # 3. Rodar os testes do MCP server (obtém o token automaticamente)
-cd ../customers-mcp-z
+cd ../customers-mcp
 npm install
 npm test
 ```
 
-> Os testes do `customers-mcp-z` chamam `getServiceToken()` automaticamente antes de cada teste. A API legada deve estar rodando em `:9999`.
+> Os testes do `customers-mcp` chamam `getServiceToken()` automaticamente antes de cada teste. A API legada deve estar rodando em `:9999`.
 
 ---
 

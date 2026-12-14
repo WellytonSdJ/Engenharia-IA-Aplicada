@@ -9,7 +9,7 @@ No projeto anterior (06), quando a API retornava um status inesperado, o `Custom
 ## A solução: hierarquia de erros de domínio
 
 ```typescript
-// customers-mcp-z/src/domain/errors.ts
+// customers-mcp/src/domain/errors.ts
 export class UnauthorizedError extends Error {
     constructor(message = 'Unauthorized: service token is missing or invalid') {
         super(message);
@@ -41,7 +41,7 @@ Os erros ficam em `domain/errors.ts` — não em `infrastructure/` — porque re
 ## `#assertOk()`: centralização do mapeamento HTTP → domínio
 
 ```typescript
-// customers-mcp-z/src/infrastructure/customer-http-client.ts
+// customers-mcp/src/infrastructure/customer-http-client.ts
 async #assertOk(res: Response): Promise<void> {
     if (res.status === 401) throw new UnauthorizedError();
     if (res.status === 403) throw new ForbiddenError();
@@ -89,7 +89,7 @@ O `CustomerService` não captura — ele propaga. A responsabilidade de tratar p
 Uma mudança sutil nos testes em relação ao projeto 06: de `before`/`after` (por suíte) para `beforeEach`/`afterEach` (por teste).
 
 ```typescript
-// customers-mcp-z/tests/tools/customers.test.ts
+// customers-mcp/tests/tools/customers.test.ts
 describe('Customer Tools', async () => {
     let client: Client
 

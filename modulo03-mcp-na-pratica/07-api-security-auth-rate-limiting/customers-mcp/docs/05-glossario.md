@@ -11,7 +11,7 @@ Termos cobertos em [`05-mcps-do-zero/docs/04-glossario.md`](../../../05-mcps-do-
 | **JWT (JSON Web Token)** | Token assinado digitalmente que carrega claims (dados) no próprio corpo. Verificado sem consultar banco — qualquer parte com o `JWT_SECRET` pode validar. Formato: `header.payload.signature` em base64. |
 | **`@fastify/jwt`** | Plugin Fastify que adiciona `fastify.jwt.sign()` (para emitir tokens) e `request.jwtVerify()` (para verificar e decodificar), injetando o payload em `request.user`. |
 | **Service Token** | UUID opaco emitido pelo servidor para autenticar aplicações (M2M — machine-to-machine). Diferente do JWT: não decodificável sem o Map do servidor; sem expiração automática; requer `adminSuperSecret` para emissão. |
-| **M2M (Machine-to-Machine)** | Autenticação entre sistemas sem interação humana. O `customers-mcp-z` é o "cliente máquina" — ele não faz login interativo, ele usa um service token. |
+| **M2M (Machine-to-Machine)** | Autenticação entre sistemas sem interação humana. O `customers-mcp` é o "cliente máquina" — ele não faz login interativo, ele usa um service token. |
 | **`request.jwtVerify()`** | Método injetado pelo `@fastify/jwt`: extrai o Bearer token, verifica a assinatura com `JWT_SECRET`, injeta payload em `request.user`. Lança exceção se o token for inválido ou expirado. |
 | **`issuedServiceTokens`** | `Map<string, {username, role}>` em memória que armazena os service tokens emitidos. Lookup O(1) por token — verificação é só `issuedServiceTokens.get(token)`. |
 

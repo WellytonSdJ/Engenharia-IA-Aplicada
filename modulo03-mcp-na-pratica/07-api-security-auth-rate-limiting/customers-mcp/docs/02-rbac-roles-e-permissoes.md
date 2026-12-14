@@ -9,7 +9,7 @@ RBAC (Role-Based Access Control) é o padrão de controlar o que cada usuário p
 ## Os dois roles deste projeto
 
 ```javascript
-// nodejs-fastify-mongodb-crud-z/src/auth.js
+// nodejs-fastify-mongodb-crud/src/auth.js
 export const authUsers = [{
     username: 'erickwendel',
     password: '123123',
@@ -34,7 +34,7 @@ export const authUsers = [{
 O role é embutido no payload do JWT no momento do login:
 
 ```javascript
-// nodejs-fastify-mongodb-crud-z/src/auth.js
+// nodejs-fastify-mongodb-crud/src/auth.js
 const token = fastify.jwt.sign({ username, role: user.role })
 ```
 
@@ -47,7 +47,7 @@ Depois da verificação, `request.user` tem a forma `{ username: string, role: s
 ## `requireRole()`: middleware de RBAC
 
 ```javascript
-// nodejs-fastify-mongodb-crud-z/src/auth.js
+// nodejs-fastify-mongodb-crud/src/auth.js
 export function requireRole(role) {
     // Retorna uma FUNÇÃO, não executa imediatamente.
     // preHandler espera um handler — requireRole('admin') resolve para esse handler.
@@ -68,7 +68,7 @@ export function requireRole(role) {
 ## Aplicação por rota
 
 ```javascript
-// nodejs-fastify-mongodb-crud-z/src/index.js
+// nodejs-fastify-mongodb-crud/src/index.js
 // GET /v1/customers — sem preHandler: qualquer token autenticado pode ler
 fastify.get('/v1/customers', async (request, reply) => { ... })
 
@@ -105,10 +105,10 @@ No MCP server, a tool `create_customer` lança `ForbiddenError` (via `#assertOk`
 
 | Conceito | Arquivo | O que observar |
 | --- | --- | --- |
-| Roles no cadastro de usuários | [nodejs-fastify-mongodb-crud-z/src/auth.js](../../nodejs-fastify-mongodb-crud-z/src/auth.js) | `authUsers` com role por usuário |
-| Role embutido no JWT | [nodejs-fastify-mongodb-crud-z/src/auth.js](../../nodejs-fastify-mongodb-crud-z/src/auth.js) | `fastify.jwt.sign({ username, role: user.role })` |
-| `requireRole()` middleware | [nodejs-fastify-mongodb-crud-z/src/auth.js](../../nodejs-fastify-mongodb-crud-z/src/auth.js) | Closure retornando handler |
-| Aplicação por rota | [nodejs-fastify-mongodb-crud-z/src/index.js](../../nodejs-fastify-mongodb-crud-z/src/index.js) | `preHandler: [requireRole('admin')]` em POST, PUT, DELETE |
+| Roles no cadastro de usuários | [nodejs-fastify-mongodb-crud/src/auth.js](../../nodejs-fastify-mongodb-crud/src/auth.js) | `authUsers` com role por usuário |
+| Role embutido no JWT | [nodejs-fastify-mongodb-crud/src/auth.js](../../nodejs-fastify-mongodb-crud/src/auth.js) | `fastify.jwt.sign({ username, role: user.role })` |
+| `requireRole()` middleware | [nodejs-fastify-mongodb-crud/src/auth.js](../../nodejs-fastify-mongodb-crud/src/auth.js) | Closure retornando handler |
+| Aplicação por rota | [nodejs-fastify-mongodb-crud/src/index.js](../../nodejs-fastify-mongodb-crud/src/index.js) | `preHandler: [requireRole('admin')]` em POST, PUT, DELETE |
 | ForbiddenError no MCP | [src/domain/errors.ts](../src/domain/errors.ts) | Erro de domínio mapeado para HTTP 403 |
 
 ---
