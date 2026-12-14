@@ -64,4 +64,4 @@ Termos já cobertos nos glossários dos projetos [01](../../01-discovery-e-refin
 
 ---
 
-⬅️ Anterior: [04 · Regras do agente com GEMINI.md](./04-regras-do-agente-gemini-md.md) · 🗺️ [Trilha de leitura](./00-START-HERE.md#trilha-de-leitura) · **➡️ Próximo passo: veja o [roteiro do módulo](../../README.md#próximos-passos)**
+⬅️ Anterior: [04 · Regras do agente com GEMINI.md](./04-regras-do-agente-gemini-md.md) · 🗺️ [Trilha de leitura](./00-START-HERE.md#trilha-de-leitura) · **➡️ Próximo passo: módulo 06, projeto 01, [Por onde começar](../../../modulo06-aiops-engenharia-agentica/01-fundamentos-e-iac-copilot/docs/00-START-HERE.md)**

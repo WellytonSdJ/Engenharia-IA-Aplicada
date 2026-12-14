@@ -34,11 +34,27 @@ O objetivo é que a wiki **funcione sozinha**: quem a lê não precisa abrir o m
 | `modulo03-mcp-na-pratica` | `modulo03-mcp-na-pratica` |
 | `modulo04-criacao-de-agentes-autonomos-novo` | `modulo04-criacao-agentes-autonomos` |
 | `modulo05-ferramentas-de-IA-para-UI-UX` | `modulo05-ferramentas-de-IA-para-UI-UX` |
-| `modulo06+` | ainda não iniciados |
+| `modulo06-aiops-engenharia-agentica` | `modulo06-aiops-engenharia-agentica` |
+| `modulo07+` | ainda não iniciados |
 
 ### Módulo 05: unidade N → projeto N
 
 Sem deslocamento: `modulo-0N` do material vira `0N-<slug>` na wiki. O código de cada unidade foi copiado para o projeto (sem `node_modules`), com nomes e identificadores do autor neutralizados. Os projetos 03 e 04 são o mesmo app (o 04 é cópia do 03 + testes E2E). As specs deste módulo são OpenSpec (`openspec/`), não Spec Kit.
+
+### Módulo 06: aulas agrupadas em projetos temáticos
+
+O material é **um único código** (`core/`, `tools/`, `labs/moduloN_*.py`) com 13 aulas, e a pasta `slides/` traz uma apresentação por aula. Na wiki, as aulas foram agrupadas por tema em 6 projetos, e cada um leva o `core/` mais só os labs, tools e dados das suas aulas:
+
+| Aulas base | Projeto wiki |
+| --- | --- |
+| 1, 2 | `01-fundamentos-e-iac-copilot` |
+| 3, 4 | `02-kubernetes-gitops-e-troubleshooting` |
+| 5, 6 | `03-aiops-preditivo-e-chatops` |
+| 7, 8, 9 | `04-devsecops-cicd-e-finops` |
+| 10, 11, 12 | `05-runbooks-guardrails-e-orquestracao` |
+| 13.1–13.5 | `06-plataforma-nexus-no-kubernetes` (código completo + `Dockerfile` + `k8s/`) |
+
+Os labs foram renomeados de `labs/moduloN_*.py` para `labs/labNN_*.py`, porque na wiki "módulo" é o módulo do curso. O nome da autora no simulador de chat virou `@sre.plantao`. Um manifesto de exemplo com o nome do curso e um manifesto que sobrou de uma demonstração de aula não foram copiados.
 
 ### Módulo 04: numeração deslocada DE PROPÓSITO
 

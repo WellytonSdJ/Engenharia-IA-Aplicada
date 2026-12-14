@@ -119,4 +119,4 @@ Documentação aprofundada em [`05-ia-integrada-ao-app/docs/`](./05-ia-integrada
 
 ## Próximos passos
 
-Todas as unidades do módulo 05 estão na wiki. Os exercícios 🧪 de cada projeto (listados no `00-START-HERE.md` de cada um) são o melhor jeito de revisar. O próximo módulo do curso é o **06 — AIOps e Engenharia Agêntica**, ainda não iniciado neste repositório.
+Todas as unidades do módulo 05 estão na wiki. Os exercícios 🧪 de cada projeto (listados no `00-START-HERE.md` de cada um) são o melhor jeito de revisar. O próximo módulo é o **06 — AIOps e Engenharia Agêntica**: comece pelo [projeto 01](../modulo06-aiops-engenharia-agentica/01-fundamentos-e-iac-copilot/docs/00-START-HERE.md) ou veja o [roteiro do módulo](../modulo06-aiops-engenharia-agentica/README.md).

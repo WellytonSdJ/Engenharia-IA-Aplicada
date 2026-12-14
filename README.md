@@ -28,12 +28,19 @@ engenharia-ia-aplicada/
 │   ├── 01-padroes-de-raciocinio-e-execucao/          # OpsPilot: ReAct, Plan-and-Execute e Reflection (Spec Kit)
 │   ├── 02-function-calling-e-tool-use/               # OpsPilot: POST /chat, SQLite, runbook, provedores, MCP e conversa persistente
 │   └── 03-memoria-e-reflexao-em-agentes-autonomos/   # OpsPilot: memória semântica com embeddings locais e refletor de aprendizado
-└── modulo05-ferramentas-de-IA-para-UI-UX/
-    ├── 01-discovery-e-refinamento/       # Prompts versionados: refinamento, Mermaid, UX writing e backlog a partir de feedback
-    ├── 02-prototipacao-e-design-to-code/ # Pix App (Angular 21): design tokens, Figma e Stitch para código, a11y
-    ├── 03-agentes-de-codigo-com-openspec/ # CFP Platform (Nx + NestJS + Angular) implementada por agente via OpenSpec
-    ├── 04-testes-e2e-com-ia/             # Cypress tradicional, cy.prompt e Playwright MCP na mesma tela
-    └── 05-ia-integrada-ao-app/           # Brag-Bot: Angular SSR + flow do Genkit (Gemini) com schema Zod
+├── modulo05-ferramentas-de-IA-para-UI-UX/
+│   ├── 01-discovery-e-refinamento/       # Prompts versionados: refinamento, Mermaid, UX writing e backlog a partir de feedback
+│   ├── 02-prototipacao-e-design-to-code/ # Pix App (Angular 21): design tokens, Figma e Stitch para código, a11y
+│   ├── 03-agentes-de-codigo-com-openspec/ # CFP Platform (Nx + NestJS + Angular) implementada por agente via OpenSpec
+│   ├── 04-testes-e2e-com-ia/             # Cypress tradicional, cy.prompt e Playwright MCP na mesma tela
+│   └── 05-ia-integrada-ao-app/           # Brag-Bot: Angular SSR + flow do Genkit (Gemini) com schema Zod
+└── modulo06-aiops-engenharia-agentica/
+    ├── 01-fundamentos-e-iac-copilot/          # Nexus (CrewAI + Groq): agentes por papéis, Terraform gerado e auditado (Checkov, OPA)
+    ├── 02-kubernetes-gitops-e-troubleshooting/ # Manifestos K8s, GitOps, canary e SRE de plantão em ReAct com self-healing
+    ├── 03-aiops-preditivo-e-chatops/          # NL → PromQL, alerta preditivo, dashboard do Grafana e ChatOps em Streamlit
+    ├── 04-devsecops-cicd-e-finops/            # Triagem do Trivy (backdoor XZ), cache em CI e caça a recursos zumbis
+    ├── 05-runbooks-guardrails-e-orquestracao/ # RAG de runbook, dry-run com aprovação humana e orquestração hierárquica
+    └── 06-plataforma-nexus-no-kubernetes/     # Nexus completo: Docker, Minikube, LocalStack, painel Streamlit e Ollama
 ```
 
 ## Módulos
@@ -96,6 +103,19 @@ A IA como ferramenta de quem constrói produto digital, acompanhando um produto 
 | [04-testes-e2e-com-ia](./modulo05-ferramentas-de-IA-para-UI-UX/04-testes-e2e-com-ia/) | Testes E2E da mesma tela com Cypress tradicional (via OpenSpec), `cy.prompt` em linguagem natural e Playwright MCP |
 | [05-ia-integrada-ao-app](./modulo05-ferramentas-de-IA-para-UI-UX/05-ia-integrada-ao-app/) | Brag-Bot: Angular SSR com `POST /api/brag` chamando um flow do Genkit (Gemini 2.5 Flash) com schema Zod; regras do agente em `GEMINI.md` |
 
+### Módulo 06 — AIOps e Engenharia Agêntica
+
+A IA vai para a operação: o **Nexus**, um esquadrão de agentes em Python com **CrewAI** e Llama na Groq, escreve e audita Terraform, opera Kubernetes, prevê incidentes, atende no chat, tria vulnerabilidades, otimiza pipelines, corta custos, consulta runbooks sob guardrails e, coordenado por um gerente, responde a uma crise multidomínio. No fim, vira uma plataforma em container no Minikube, com LocalStack, painel Streamlit e LLM local (Ollama). As 13 aulas do curso, que compartilham um único código, foram agrupadas por tema em 6 projetos. Roteiro completo em [`modulo06-aiops-engenharia-agentica/README.md`](./modulo06-aiops-engenharia-agentica/README.md).
+
+| Projeto | Descrição |
+| ------- | --------- |
+| [01-fundamentos-e-iac-copilot](./modulo06-aiops-engenharia-agentica/01-fundamentos-e-iac-copilot/) | CrewAI (`Agent`, `Task`, `Crew`, `@tool`), LLM central via LiteLLM, RAG de normas e IaC Copilot: arquiteto gera `main.tf`, auditor valida com Checkov real e regras de governança |
+| [02-kubernetes-gitops-e-troubleshooting](./modulo06-aiops-engenharia-agentica/02-kubernetes-gitops-e-troubleshooting/) | Manifestos gerados por template, reconciliação real ou GitOps simulado, canary go/no-go e SRE de plantão em ReAct (Prometheus, Jaeger, pod) com self-healing |
+| [03-aiops-preditivo-e-chatops](./modulo06-aiops-engenharia-agentica/03-aiops-preditivo-e-chatops/) | NL → PromQL, alerta preditivo de saturação de disco, dashboard dinâmico do Grafana e simulador de Slack em Streamlit com trava humana |
+| [04-devsecops-cicd-e-finops](./modulo06-aiops-engenharia-agentica/04-devsecops-cicd-e-finops/) | Tools que leem arquivos reais: triagem do scan Trivy (CVE-2024-3094), otimização de GitHub Actions com cache e auditoria FinOps de zumbis e rightsizing |
+| [05-runbooks-guardrails-e-orquestracao](./modulo06-aiops-engenharia-agentica/05-runbooks-guardrails-e-orquestracao/) | RAG de runbook com post-mortem, dry-run com aprovação humana dentro da tool e projeto final com `Process.hierarchical` e Nexus Manager |
+| [06-plataforma-nexus-no-kubernetes](./modulo06-aiops-engenharia-agentica/06-plataforma-nexus-no-kubernetes/) | Nexus completo em imagem Docker, Job no Minikube com Secret e limites, LocalStack com boto3, painel Streamlit no cluster e Ollama |
+
 ## Stack
 
 - **TensorFlow.js** — redes neurais e sistemas de recomendação no browser e Node.js
@@ -126,10 +146,23 @@ A IA como ferramenta de quem constrói produto digital, acompanhando um produto 
 - **Playwright MCP** — o agente operando o navegador pela árvore de acessibilidade
 - **Genkit** — flows de IA com schema Zod no servidor, com Developer UI
 - **Angular CLI MCP / `GEMINI.md`** — contexto e regras para o agente de código gerar Angular atual
+- **Python** — linguagem do módulo 06 (3.10 a 3.13)
+- **CrewAI** — agentes por papéis (`Agent`, `Task`, `Crew`), processos sequencial e hierárquico, `@tool`
+- **LiteLLM + Groq** — modelo central `groq/llama-3.1-8b-instant` com interface única para qualquer provedor
+- **Terraform, Checkov e OPA** — IaC gerada por agente, scanner estático real e políticas de negócio
+- **Kubernetes (`kubectl`, Minikube)** — manifestos, reconciliação, canary, troubleshooting, Secret, Job e limites de recurso
+- **Prometheus, Jaeger e Grafana** — métricas, traces e dashboards (simulados ou gerados nos labs)
+- **Streamlit** — simulador de ChatOps e painel da plataforma em Python puro
+- **Trivy e GitHub Actions** — scan de vulnerabilidades e workflows analisados pelos agentes
+- **Docker** — imagem imutável do sistema de agentes
+- **LocalStack + boto3** — AWS simulada dentro do cluster
+- **Ollama** — LLM local servido dentro do cluster
 
 ## Conceitos de segurança abordados
 
 - **Prompt injection** — vetores de ataque em sistemas com LLM, mitigações via structured output e separação de contextos (módulo 02)
+- **Guardrails de ação** — human-in-the-loop, dry-run, menor privilégio por agente e o limite de travas por palavra-chave ou senha (módulo 06)
+- **Supply chain** — triagem do backdoor do XZ Utils (CVE-2024-3094) e por que o dado do scanner também precisa ser conferido (módulo 06)
 
 ## Ferramentas auxiliares
 
