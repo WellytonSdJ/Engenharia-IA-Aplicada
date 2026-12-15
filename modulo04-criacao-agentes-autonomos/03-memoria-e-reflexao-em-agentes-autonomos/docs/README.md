@@ -14,11 +14,11 @@ Comece por [00-START-HERE.md](./00-START-HERE.md).
 
 | Documento | Conteúdo |
 | --- | --- |
-| [00-START-HERE.md](./00-START-HERE.md) | O que muda nesta unidade, trilha de leitura, mapa do código, mapa referência → nosso e como rodar |
+| [00-START-HERE.md](./00-START-HERE.md) | O que muda nesta unidade, trilha de leitura, mapa do código, decisões de desenho e como rodar |
 | [01-embeddings-e-similaridade.md](./01-embeddings-e-similaridade.md) | O que é embedding, cosseno = produto escalar com vetor normalizado, `all-MiniLM-L6-v2` local, lazy singleton |
 | [02-memoria-semantica.md](./02-memoria-semantica.md) | Curto × longo prazo, vector store em SQLite (BLOB + força bruta), `remember`/`recall`/`forget`, limiares 0,92 e 0,3, `userId` e memórias no `/chat`, `POST /memories` |
 | [03-refletor-de-aprendizado.md](./03-refletor-de-aprendizado.md) | Reflection apontada para a mensagem do usuário, `{ hasLearning, fact }`, durável × pontual × segredo, fire-and-forget |
-| [04-forget-preference.md](./04-forget-preference.md) | Tool recall + forget, `userId` por closure (e não pelo schema), por que a referência usa `AsyncLocalStorage` |
+| [04-forget-preference.md](./04-forget-preference.md) | Tool recall + forget, `userId` por closure (e não pelo schema), por que não `AsyncLocalStorage` |
 | [05-testando-memoria.md](./05-testando-memoria.md) | `FakeEmbedder`, `*.semantic-test.ts` fora do `npm test`, teste do "não esperou" com portão |
 | [06-glossario.md](./06-glossario.md) | Termos novos desta unidade |
 

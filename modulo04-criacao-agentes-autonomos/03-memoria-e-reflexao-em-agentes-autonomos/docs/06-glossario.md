@@ -67,7 +67,7 @@ Termos já cobertos no [glossário do projeto 01](../../01-padroes-de-raciocinio
 | **`forget_preference`** | Tool do ReAct que faz recall top-1 da descrição e dá `forget` nele. |
 | **Closure** | Função que "lembra" variáveis do escopo onde foi criada; é como o `userId` chega à tool. |
 | **`ReasoningOptions.memory`** | `{ store, userId }` passado pelo `/chat` às estratégias; liga o `forget_preference`. |
-| **`AsyncLocalStorage`** | API do Node que guarda contexto por requisição assíncrona. A referência usa; nós trocamos por closure. |
+| **`AsyncLocalStorage`** | API do Node que guarda contexto por requisição assíncrona. Alternativa à closure quando as tools nascem uma vez só; aqui não é usada. |
 | **`OPSPILOT_SYSTEM_PROMPT`** | System prompt do ReAct: formato Resumo/Achados/Próximos passos + como ler as memórias. |
 | **`MEMORY_GUIDANCE`** | A instrução sobre memórias, reaproveitada no planner do Plan-and-Execute. |
 

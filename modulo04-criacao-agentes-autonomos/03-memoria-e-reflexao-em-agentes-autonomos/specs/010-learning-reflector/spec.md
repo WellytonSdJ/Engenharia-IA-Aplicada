@@ -8,8 +8,6 @@
 
 **Input**: User description: "Refletor de aprendizado: após cada resposta, um withStructuredOutput({ hasLearning, fact }) lê a última mensagem do usuário e destila fatos duráveis (nunca pedido pontual, nunca segredo) -> memoryStore.remember assíncrono; tool forget_preference."
 
-> Equivale à spec `009-learning-reflector` do projeto de referência do curso (numeração deslocada em +1).
-
 ## Escopo
 
 Fechar o ciclo da memória semântica (spec `009-semantic-memory`): em vez de depender só de `POST /memories`, o OpsPilot **aprende sozinho** depois de cada turno bem-sucedido do `/chat`. Um refletor LLM com saída estruturada lê a mensagem do usuário e decide se há um fato **durável** para lembrar. E o plantonista ganha a tool `forget_preference` para pedir, conversando, que o agente esqueça algo.
@@ -99,4 +97,4 @@ O ReAct ganha a tool `forget_preference(query)`: faz recall da descrição, pega
 - O refletor usa a mesma fábrica de modelo (`createModel`, OpenRouter); nos testes é fake.
 - O refletor só é ligado em `src/index.ts` (servidor real). Testes de `/chat` não o recebem.
 - `forget_preference` resolve o alvo por texto (recall top-1 acima de 0,3 + forget por id).
-- O `userId` chega à tool por closure (as tools do ReAct são criadas a cada execução). O projeto de referência usa `AsyncLocalStorage` porque lá as tools são criadas uma vez só, na inicialização.
+- O `userId` chega à tool por closure (as tools do ReAct são criadas a cada execução). Por isso não é preciso `AsyncLocalStorage`.

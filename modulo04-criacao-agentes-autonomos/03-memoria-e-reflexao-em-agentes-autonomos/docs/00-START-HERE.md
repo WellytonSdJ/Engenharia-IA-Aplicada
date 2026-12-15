@@ -17,10 +17,6 @@ Até aqui, o OpsPilot tinha amnésia entre conversas. A conversa persistente (sp
 | [009-semantic-memory](../specs/009-semantic-memory/spec.md) | Embeddings locais (`all-MiniLM-L6-v2`), `SqliteMemoryStore` (`remember`/`recall`/`forget`), `userId` obrigatório no `/chat`, memórias injetadas no prompt, `POST /memories` | Memória de **longo prazo** por usuário, buscada **por significado** |
 | [010-learning-reflector](../specs/010-learning-reflector/spec.md) | Refletor pós-turno (`{ hasLearning, fact }`) em segundo plano + tool `forget_preference` | O agente **aprende conversando** e você corrige conversando |
 
-> **Mapa com o material do curso**: as nossas specs 009 e 010 são as specs `008-semantic-memory` e `009-learning-reflector` da referência (a nossa numeração está +1 por causa da `003-fix-replanner-output` do projeto 01). A tabela [arquivo da referência → arquivo nosso](#arquivo-da-referência--arquivo-nosso) mostra onde cada arquivo foi parar.
-
-Ficou de fora de propósito: o `scripts/conversa-longa.sh` da referência. O próprio material registra que ele é gancho da próxima unidade (gerenciamento de contexto).
-
 ---
 
 ## Trilha de leitura
@@ -66,23 +62,15 @@ Só o que é **novo ou mudou** nesta unidade, em ordem de leitura. O resto está
 | [`src/services/learning-reflector.test.ts`](../src/services/learning-reflector.test.ts) | 010 | Aprende × pontual × segredo; falhas engolidas |
 | [`src/services/chat.test.ts`](../src/services/chat.test.ts), [`src/http/server.test.ts`](../src/http/server.test.ts), [`src/services/tools.test.ts`](../src/services/tools.test.ts), [`src/agents/react.test.ts`](../src/agents/react.test.ts) | 009 / 010 | Casos novos de memória, fire-and-forget e tool |
 
-### Arquivo da referência → arquivo nosso
+### Decisões de desenho
 
-A referência do curso põe tudo em `src/memory/`. Aqui os arquivos mantêm **o mesmo nome**, mas cada um vai para a sua camada MVC (regra II da constituição):
-
-| Referência (`04-memoria-e-reflexao-em-agentes-autonomos`) | Nosso projeto |
+| Decisão | Por quê |
 | --- | --- |
-| `src/memory/embeddings.ts` | `src/services/embeddings.ts` |
-| `src/memory/fake-embedder.ts` | `src/services/fake-embedder.ts` |
-| `src/memory/memory-store.ts` | `src/models/memory-store.ts` |
-| `src/memory/learning-reflector.ts` | `src/services/learning-reflector.ts` |
-| `src/memory/chat-user-context.ts` (`AsyncLocalStorage`) | não existe: closure ([por quê](./04-forget-preference.md#por-que-o-professor-usou-asynclocalstorage-e-nós-não)) |
-| `src/agents/system-prompt.ts` | `src/agents/system-prompt.ts` |
-| `src/agents/tools.ts` (`createForgetPreferenceTool`) | `src/services/tools.ts` |
-| `src/chat/run-chat.ts` | `src/services/chat.ts` |
-| `src/http/chat-schema.ts` (`rememberRequestSchema`) | `src/controllers/memory-controller.ts` |
-
-Outras diferenças conscientes: `EmbeddingError` vira 503 (a referência usa 500); `created_at` é TEXT ISO (a referência usa INTEGER); o teste com modelo real fica fora do `npm test`.
+| `memory-store.ts` em `src/models/`; `embeddings.ts`, `fake-embedder.ts` e `learning-reflector.ts` em `src/services/` | Cada arquivo na sua camada MVC (regra II da constituição) |
+| `userId` da `forget_preference` por closure, sem `AsyncLocalStorage` | As tools do ReAct já nascem a cada execução ([por quê](./04-forget-preference.md#por-que-closure-e-não-asynclocalstorage)) |
+| `EmbeddingError` vira **503** | É indisponibilidade de dependência, não bug do servidor |
+| `created_at` como TEXT ISO | Igual aos outros stores do projeto |
+| Teste com o modelo real fora do `npm test` | O `npm test` continua sem rede |
 
 ---
 

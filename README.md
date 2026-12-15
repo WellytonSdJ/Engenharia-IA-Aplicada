@@ -83,7 +83,7 @@ Aprofundamento em Model Context Protocol (MCP): múltiplos servidores MCP simult
 
 ### Módulo 04 — Criação de Agentes Autônomos
 
-Construção incremental do **OpsPilot**, um copiloto de plantão / incident commander de um e-commerce fictício, com LangChain/LangGraph sobre OpenRouter e desenvolvimento guiado por especificação (Spec Kit). Cada projeto corresponde a uma unidade do curso; a unidade 01 do curso (arquitetura de agentes de código) foi pulada, então o projeto `01` daqui é a unidade 02 de lá. Roteiro completo em [`modulo04-criacao-agentes-autonomos/README.md`](./modulo04-criacao-agentes-autonomos/README.md).
+Construção incremental do **OpsPilot**, um copiloto de plantão / incident commander de um e-commerce fictício, com LangChain/LangGraph sobre OpenRouter e desenvolvimento guiado por especificação (Spec Kit). Cada projeto corresponde a uma unidade do curso. Visão completa em [`modulo04-criacao-agentes-autonomos/README.md`](./modulo04-criacao-agentes-autonomos/README.md).
 
 | Projeto | Descrição |
 | ------- | --------- |

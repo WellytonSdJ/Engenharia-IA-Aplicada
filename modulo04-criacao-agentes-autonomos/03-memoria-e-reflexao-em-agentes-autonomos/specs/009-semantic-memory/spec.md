@@ -8,8 +8,6 @@
 
 **Input**: User description: "Memória semântica: MemoryStore por userId — remember (dedup > 0.92), recall top-3 por produto escalar (mínimo 0.3), forget; tabela memories com embedding all-MiniLM-L6-v2 local em BLOB; /chat ganha userId e injeta o recall no prompt; POST /memories para gravar fatos; teste: recall acha fato sem palavra em comum. @huggingface/transformers com pooling mean + normalize: true, lazy singleton."
 
-> Equivale à spec `008-semantic-memory` do projeto de referência do curso. A numeração aqui é deslocada em +1 porque o projeto 01 ganhou a spec extra `003-fix-replanner-output`.
-
 ## Escopo
 
 Dar ao OpsPilot uma **memória de longo prazo por usuário**, que sobrevive entre conversas. A conversa persistente (spec `008-conversa-persistente`) lembra o *fio de uma conversa*; esta feature lembra *fatos sobre a pessoa* (preferências, contexto operacional), e os recupera **por significado**, não por palavra igual.

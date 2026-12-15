@@ -19,7 +19,7 @@ Este é o primeiro projeto do módulo 04 neste repositório e o nascimento do **
 | [06-reflection.md](./06-reflection.md) | A camada de Reflection (spec 002) como **decorator**: crítico com saída estruturada, feedback injetado, sem fail-safe no erro do crítico, e métricas acumuladas |
 | [07-arena-e-bench.md](./07-arena-e-bench.md) | Arena (comparação lado a lado) e bench (acerto medido no store, cenários C1/C2/C3 e diagnóstico) |
 | [09-variaveis-de-ambiente-com-env-file.md](./09-variaveis-de-ambiente-com-env-file.md) | Como o `.env` chega ao `process.env` com `node --env-file-if-exists=.env --import tsx`, o bug que isso resolveu, outros usos e como montar do zero |
-| [08-roteiro-de-implementacao.md](./08-roteiro-de-implementacao.md) | Ponte entre o nosso `tasks.md` e o código de referência: ordem de implementação, divergências e armadilhas já identificadas |
+| [08-roteiro-de-implementacao.md](./08-roteiro-de-implementacao.md) | Ponte entre o nosso `tasks.md` e o código: ordem de implementação, decisões e armadilhas encontradas |
 | [10-glossario.md](./10-glossario.md) | Termos novos deste projeto — os cobertos no módulo 03 não são repetidos |
 
 ---

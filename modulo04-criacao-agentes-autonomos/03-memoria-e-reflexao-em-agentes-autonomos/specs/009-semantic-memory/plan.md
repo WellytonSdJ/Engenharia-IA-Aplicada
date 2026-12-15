@@ -58,7 +58,7 @@ src/
 └── http/server.ts                   # ALTERADO: rota /memories
 ```
 
-**Structure Decision**: o projeto de referência põe tudo em `src/memory/`. Aqui os arquivos mantêm **os mesmos nomes** (`memory-store.ts`, `embeddings.ts`, `fake-embedder.ts`), mas cada um vai para a sua camada MVC, como manda a constituição.
+**Structure Decision**: os arquivos de memória (`memory-store.ts`, `embeddings.ts`, `fake-embedder.ts`) vão cada um para a sua camada MVC, como manda a constituição.
 
 ## Decisões e rastreabilidade
 
@@ -68,10 +68,10 @@ src/
 | `recall`: pontua tudo → filtra `≥ 0.3` → ordena desc → `slice(0, 3)` (filtrar antes de cortar) | FR-003 |
 | `recall` de usuário sem linhas devolve `[]` sem chamar o embedder | edge case cold start |
 | `forget`: `DELETE ... WHERE id = ? AND user_id = ?`; devolve `changes === 1` | FR-004 |
-| `created_at` como TEXT ISO, igual aos outros stores do projeto (a referência usa INTEGER) | FR-005 |
+| `created_at` como TEXT ISO, igual aos outros stores do projeto | FR-005 |
 | Import dinâmico de `@huggingface/transformers` dentro do loader; singleton guarda a *promise*; em falha, zera a promise para tentar de novo | FR-006, edge case |
 | Ordem no prompt: `Relevant memories:` → `Conversation so far:` → `User: <mensagem>`; sem nenhum dos dois, a mensagem segue intacta | FR-007 |
-| `EmbeddingError` → **503** `EMBEDDING_UNAVAILABLE` (a referência usa 500): é indisponibilidade de dependência | edge case |
+| `EmbeddingError` → **503** `EMBEDDING_UNAVAILABLE`: é indisponibilidade de dependência | edge case |
 | `POST /memories` → 201 novo / 200 dedup, corpo `{ id, stored, userId, fact }` | FR-008 |
 | `OPSPILOT_SYSTEM_PROMPT` ensina o ReAct a ler o bloco de memórias; o planner do Plan-and-Execute recebe só `MEMORY_GUIDANCE` (ele não usa `createReactAgent`) | FR-007 |
 

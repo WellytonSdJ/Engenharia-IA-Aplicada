@@ -80,7 +80,7 @@ A solução foi separar por **nome de arquivo**:
 | `npm test` | não | ~30 s | a lógica do sistema inteiro |
 | `npm run test:semantic` | só na 1ª vez | ~7 s (com cache) | que o modelo real entende significado |
 
-Essa divisão virou regra na constituição (v1.2.0). A referência do curso roda o modelo real dentro do `npm test`; aqui preservamos o "`npm test` sem rede" que vem desde o projeto 01.
+Essa divisão virou regra na constituição (v1.2.0): rodar o modelo real dentro do `npm test` o deixaria dependente de rede e de download. Assim preservamos o "`npm test` sem rede" que vem desde o projeto 01.
 
 > ✅ **Checkpoint**: lógica → fake no `npm test`. Semântica → modelo real no `npm run test:semantic`.
 

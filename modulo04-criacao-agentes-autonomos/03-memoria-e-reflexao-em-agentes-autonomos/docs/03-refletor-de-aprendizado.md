@@ -174,7 +174,7 @@ O `scheduleLearning` fica **depois** do `conversationStore.append`. Se a estrat�
 
 ---
 
-## O que ficou de fora (e por quê)
+## Limites do refletor (e por quê)
 
 | Item | Motivo |
 | --- | --- |

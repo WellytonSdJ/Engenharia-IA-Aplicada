@@ -100,17 +100,17 @@ POST /chat { userId: "ana", message: "esqueça o checkout" }
     }
 ```
 
-### Por que o professor usou `AsyncLocalStorage` e nós não
+### Por que closure e não `AsyncLocalStorage`
 
-No projeto de referência do curso, as tools são criadas **uma vez**, no bootstrap do servidor, antes de existir qualquer usuário. Então ele precisa de um "canal invisível" para descobrir o usuário durante a execução: o `AsyncLocalStorage` do Node (arquivo `src/memory/chat-user-context.ts` lá), que funciona como uma variável global separada por requisição.
+Uma forma comum de resolver isso é criar as tools **uma vez**, no bootstrap do servidor, antes de existir qualquer usuário. Aí é preciso um "canal invisível" para descobrir o usuário durante a execução: o `AsyncLocalStorage` do Node, que funciona como uma variável global separada por requisição.
 
 No nosso OpsPilot, o ReAct **cria as tools a cada `run`** (é assim desde o projeto 01: `createOpsTools(store)` dentro do `run`). Quando a tool nasce, o `userId` já é conhecido, e uma closure resolve com menos peças. O resultado de segurança é o mesmo: o modelo nunca escolhe o usuário.
 
-| | Referência (`AsyncLocalStorage`) | Nosso projeto (closure) |
+| | Alternativa (`AsyncLocalStorage`) | Nosso projeto (closure) |
 | --- | --- | --- |
 | Tools criadas | 1× no bootstrap | 1× por execução |
 | Como a tool acha o usuário | lê o contexto assíncrono da requisição | variável capturada na criação |
-| Arquivo extra | `chat-user-context.ts` | nenhum |
+| Arquivo extra | um módulo de contexto por requisição | nenhum |
 
 > ✅ **Checkpoint**: o `userId` entra pela fábrica da tool (closure), nunca pelo schema que o modelo preenche.
 

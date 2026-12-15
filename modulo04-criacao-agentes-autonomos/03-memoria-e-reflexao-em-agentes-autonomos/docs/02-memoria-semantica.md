@@ -242,7 +242,7 @@ A resposta 200 ganha `metrics.recalledMemories`, irmã da `historyMessages` da s
 | 400 | `userId` ou `fact` vazio/ausente |
 | 503 | modelo de embeddings indisponível |
 
-`GET /memories` e `DELETE /memories` ficaram de fora, como no material de referência. Esquecer acontece pela tool `forget_preference` (ver [04-forget-preference.md](./04-forget-preference.md)).
+Não há `GET /memories` nem `DELETE /memories`: esquecer acontece pela tool `forget_preference` (ver [04-forget-preference.md](./04-forget-preference.md)).
 
 > ✅ **Checkpoint**: `userId` obrigatório → recall da mensagem → bloco no topo do prompt → `recalledMemories` na resposta.
 
@@ -250,7 +250,7 @@ A resposta 200 ganha `metrics.recalledMemories`, irmã da `historyMessages` da s
 
 ## Por que esses números (0,92 e 0,3)?
 
-São os valores da referência do curso, e fazem sentido para o MiniLM:
+São valores que fazem sentido para o MiniLM:
 
 ```text
 1.0 ┤ idêntico
