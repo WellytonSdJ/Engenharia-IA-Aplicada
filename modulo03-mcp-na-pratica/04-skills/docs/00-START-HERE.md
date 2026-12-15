@@ -26,7 +26,7 @@ Este subprojeto não tem código para rodar. O "produto" é a própria pasta `.a
 | Ordem | Documento | Por que ler |
 | --- | --- | --- |
 | 1 | [01-formato-skill-md.md](./01-formato-skill-md.md) | A peça central: como um `SKILL.md` é estruturado (frontmatter + corpo), e como o agente decide quando carregar a skill inteira ou só um arquivo de `references/`. Usa as 3 skills instaladas como exemplo real. |
-| 2 | [02-skills-vs-mcp-e-gerenciamento.md](./02-skills-vs-mcp-e-gerenciamento.md) | Compara skills com MCP/tools ponto a ponto, e explica como as skills chegaram nesta pasta — a Skills CLI, o `skills-lock.json`, o `refs.txt` e o site `skills.sh`. |
+| 2 | [02-skills-vs-mcp-e-gerenciamento.md](./02-skills-vs-mcp-e-gerenciamento.md) | Compara skills com MCP/tools ponto a ponto, e explica como as skills chegaram nesta pasta — a Skills CLI, o `skills-lock.json` e o catálogo `skills.sh`. |
 | 3 | [03-glossario.md](./03-glossario.md) | Referência rápida de todos os termos novos. Consulte quando encontrar algo que não reconhece. |
 
 ---
@@ -46,7 +46,6 @@ Este subprojeto não tem código para rodar. O "produto" é a própria pasta `.a
   qpp.md                                                   → Quantified Path Patterns: sintaxe e padrões de performance
   subqueries.md                                            → CALL/COUNT{}/COLLECT{} subqueries e boas práticas de ordenação
 
-refs.txt                                                   → anotações de origem (links para skills.sh e repositórios)
 skills-lock.json                                            → lockfile: origem (repo GitHub) e hash de cada skill instalada
 
 video.mp4, video_bw.mp4                                    → não fazem parte do material de estudo (ignorados)

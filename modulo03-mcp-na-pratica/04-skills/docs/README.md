@@ -25,7 +25,7 @@ Três skills instaladas em `.agents/skills/`, cada uma resolvendo um domínio be
 - **`find-skills`** — meta-skill que ensina o agente a descobrir e instalar outras skills
 - **`neo4j-cypher-guide`** — guia de sintaxe moderna de Cypher para geração de queries Neo4j
 
-Mais os arquivos `refs.txt` (anotações de origem) e `skills-lock.json` (lockfile do gerenciador de skills).
+Mais o arquivo `skills-lock.json` (lockfile do gerenciador de skills).
 
 ---
 

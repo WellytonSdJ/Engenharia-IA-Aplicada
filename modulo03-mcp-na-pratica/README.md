@@ -2,8 +2,6 @@
 
 Aprofundamento em **Model Context Protocol (MCP)** — o protocolo aberto que padroniza como LLMs se conectam a ferramentas, dados e sistemas externos. O módulo 02 já havia introduzido MCP de forma pontual (um único servidor filesystem, em `05-safeguard-prompt-injection`); este módulo assume esse conceito como conhecido e vai fundo: múltiplos servidores MCP simultâneos, agentes com autonomia real de orquestração, MCP do zero, MCP como camada de modernização de APIs legadas, segurança e governança (RBAC, JWT, Service Tokens, rate limiting), publicação de servidores MCP e integração com LangChain.
 
-Material de referência do curso disponível em [`docs/`](./docs/) (dois PDFs fornecidos pela pós-graduação — não confundir com a pasta `docs/` de cada subprojeto, que é a documentação de estudo gerada para este repositório).
-
 ## Projetos
 
 | # | Projeto | Status | Descrição |
@@ -16,14 +14,12 @@ Material de referência do curso disponível em [`docs/`](./docs/) (dois PDFs fo
 | 06 | [your-legacy-api-as-mcp](./06-your-legacy-api-as-mcp/) | ✅ concluído | MCP server (`customers-mcp`) que embrulha uma API REST legada (Fastify + MongoDB) sem modificá-la: arquitetura em 4 camadas (domain/infra/application/mcp), Zod schemas compartilhados e testes de contrato via `Client` MCP |
 | 07 | [api-security-auth-rate-limiting](./07-api-security-auth-rate-limiting/) | ✅ concluído | Segurança e governança: JWT (`@fastify/jwt`) para usuários humanos, Service Tokens para M2M, RBAC com roles admin/member, rate limiting por token (`@fastify/rate-limit`), hierarquia de erros de domínio e testes de token inválido + esgotamento de rate limit |
 
-## Roteiro do módulo (orientação, não implementado ainda)
+## Próximos temas do módulo
 
-Os próximos subprojetos deste módulo já têm pasta reservada no repositório original do curso. A lista abaixo é só para orientação — cada um será documentado a fundo somente quando for de fato estudado e trazido para este repositório.
-
-| # | Pasta de referência | Tema (a partir do nome/README disponível) |
-|---|---------------------|--------------------------------------------|
-| 08 | `08-publishing-mcps-private-npm` | Publicação de servidores MCP no NPM Registry (público) e Verdaccio (privado); outros transports além de STDIO |
-| 09 | `09-using-mcp-with-langchain` | Uso do MCP construído (customers MCP server) como tool de um agente LangChain.js |
+| # | Tema |
+|---|------|
+| 08 | Publicação de servidores MCP no NPM Registry (público) e Verdaccio (privado); outros transports além de STDIO |
+| 09 | Uso do MCP construído (customers MCP server) como tool de um agente LangChain.js |
 
 ## Requisitos gerais
 

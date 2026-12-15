@@ -101,7 +101,7 @@ O mesmo `createAgent` do LangChain serve para os dois casos — a diferença de 
 - Depuração mais difícil: se o passo 3 falhar, você não tem um nó `insertMongoNode` isolado para testar — precisa inspecionar o histórico de tool calls dentro de uma única execução do agente (veja [03-observabilidade-agent-loop.md](./03-observabilidade-agent-loop.md))
 - Custo de tokens maior: cada tool call e seu resultado entram de volta no contexto da conversa, então um pipeline de 6 passos gera várias idas e vindas ao modelo dentro de uma única chamada a `agent.invoke`
 
-Esse é exatamente o trade-off que o material do curso descreve como "dar autonomia ao modelo em vez de controlar rigidamente cada passo no código" — este projeto é a demonstração prática dele, em contraste direto com o pipeline explícito visto no módulo 02.
+Esse é exatamente o trade-off de "dar autonomia ao modelo em vez de controlar rigidamente cada passo no código" — este projeto é a demonstração prática dele, em contraste direto com o pipeline explícito visto no módulo 02.
 
 ## Referências no projeto
 

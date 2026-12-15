@@ -29,7 +29,6 @@ Termos de MCP (MCP, MCP Server, MCP Client, STDIO transport, Tool, Tool calling,
 | **`npx skills check` / `npx skills update`** | Comandos para verificar e aplicar atualizações das skills já instaladas. |
 | **[skills.sh](https://skills.sh/)** | Catálogo/marketplace web onde skills publicadas podem ser navegadas antes de instalar. |
 | **`skills-lock.json`** | Lockfile do gerenciador de skills: para cada skill instalada, registra `source` (repositório de origem), `sourceType` e `computedHash` (hash do conteúdo, usado para detectar divergência/atualização) — o análogo de um `package-lock.json` para skills. |
-| **`refs.txt`** | Arquivo de anotações de pesquisa neste subprojeto, com links usados ao localizar/escolher as skills instaladas (não é lido pelo agente em tempo de execução — é material de estudo). |
 
 ---
 

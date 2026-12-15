@@ -58,16 +58,7 @@ npx skills update           # atualiza todas as skills instaladas
 npx skills init my-skill    # cria uma skill própria do zero
 ```
 
-O site citado como catálogo é [skills.sh](https://skills.sh/), e é exatamente o que aparece em `refs.txt`:
-
-```
-vercel skills
-    http://skills.sh/
-    https://skills.sh/toolshell/skills/agent-browser
-    https://skills.sh/digitalsamba/claude-code-video-toolkit/ffmpeg
-```
-
-Ou seja: `refs.txt` são anotações de pesquisa/navegação (prováveis links visitados ao escolher quais skills instalar), e `skills-lock.json` é o resultado final — o registro determinístico de proveniência das três skills que acabaram instaladas em `.agents/skills/`. A referência a `supabase.com/blog/postgres-best-practices-for-ai-agents` no mesmo arquivo sugere que o mesmo tipo de "guia de boas práticas para geração de queries" existe para outros bancos de dados além do Neo4j — o mesmo padrão que `neo4j-cypher-guide` aplica a Cypher.
+O catálogo web onde as skills publicadas podem ser navegadas antes de instalar é o [skills.sh](https://skills.sh/). Depois que a escolha está feita, o `skills-lock.json` é o resultado final: o registro determinístico de proveniência das três skills que acabaram instaladas em `.agents/skills/`. O mesmo tipo de "guia de boas práticas para geração de queries" que o `neo4j-cypher-guide` aplica a Cypher pode existir para outros bancos de dados.
 
 ---
 

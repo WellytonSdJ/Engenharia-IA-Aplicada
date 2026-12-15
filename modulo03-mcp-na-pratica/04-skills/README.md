@@ -28,9 +28,8 @@ Todas instaladas em `.agents/skills/`, uma pasta por skill, cada uma com um `SKI
 | [`find-skills`](./.agents/skills/find-skills/SKILL.md) | `vercel-labs/skills` | Ensina o agente a buscar e instalar outras skills usando a Skills CLI (`npx skills find` / `npx skills add`) quando o usuário pede uma capacidade que talvez já exista como skill publicada |
 | [`neo4j-cypher-guide`](./.agents/skills/neo4j-cypher-guide/SKILL.md) | `tomasonjo/blogs` | Guia de sintaxe moderna de Cypher (Neo4j) para geração de queries de leitura: funções removidas/depreciadas, subqueries (`CALL`, `COUNT{}`, `COLLECT{}`), e Quantified Path Patterns (QPP) para travessias eficientes |
 
-Os dois arquivos na raiz também fazem parte do material:
+Na raiz também fica:
 
-- [`refs.txt`](./refs.txt) — anotações de referência com links para `skills.sh` (o "marketplace" de skills) e para os repositórios de origem das skills instaladas.
 - [`skills-lock.json`](./skills-lock.json) — lockfile do gerenciador de skills: registra, para cada skill instalada, o repositório GitHub de origem (`source`), o tipo de fonte (`sourceType`) e um hash do conteúdo (`computedHash`) — o mesmo papel que um `package-lock.json` cumpre para dependências npm, mas aplicado a pacotes de skills.
 
 ## Documentação de conceitos
