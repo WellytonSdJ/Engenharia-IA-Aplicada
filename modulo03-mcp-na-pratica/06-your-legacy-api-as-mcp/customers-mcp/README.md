@@ -1,4 +1,4 @@
-# @erickwendel/ciphersuite-mcp
+# ciphersuite-mcp
 
 An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that provides AES-256-CBC encryption and decryption tools, a resource describing the algorithm, and ready-to-use prompts — all runnable directly inside VS Code Copilot Chat.
 
@@ -51,18 +51,6 @@ Create (or open) `.vscode/mcp.json` in your workspace and add:
     "ciphersuite-mcp": {
       "command": "node",
       "args": ["--experimental-strip-types", "ABSOLUTE_PATH_TO_PROJECT/src/index.ts"]
-    }
-  }
-}
-```
-
-or via npm
-```json
-{
-  "servers": {
-    "ciphersuite-mcp": {
-      "command": "npx",
-      "args": ["-y", "@erickwendel/ciphersuite-mcp"]
     }
   }
 }

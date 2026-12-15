@@ -81,7 +81,7 @@ describe('API Workflow', () => {
             _testServer.inject({
                 method: 'POST',
                 url: `${_testServerAddress}/v1/auth/login`,
-                payload: { username: 'erickwendel', password: '123123' },
+                payload: { username: 'joaosilva', password: '123123' },
             }),
             _testServer.inject({
                 method: 'POST',
@@ -107,7 +107,7 @@ describe('API Workflow', () => {
             const res = await _testServer.inject({
                 method: 'POST',
                 url: `${_testServerAddress}/v1/auth/service-token`,
-                payload: { username: 'erickwendel', password: '123123', adminSuperSecret: ADMIN_SUPER_SECRET },
+                payload: { username: 'joaosilva', password: '123123', adminSuperSecret: ADMIN_SUPER_SECRET },
             })
             deepStrictEqual(res.statusCode, 200)
             const result = await res.json()
@@ -132,7 +132,7 @@ describe('API Workflow', () => {
             const res = await _testServer.inject({
                 method: 'POST',
                 url: `${_testServerAddress}/v1/auth/service-token`,
-                payload: { username: 'erickwendel', password: '123123', adminSuperSecret: 'wrong-secret' },
+                payload: { username: 'joaosilva', password: '123123', adminSuperSecret: 'wrong-secret' },
             })
             deepStrictEqual(res.statusCode, 401)
             deepStrictEqual((await res.json()).message, 'Invalid adminSuperSecret')
@@ -156,7 +156,7 @@ describe('API Workflow', () => {
             const tokenRes = await _testServer.inject({
                 method: 'POST',
                 url: `${_testServerAddress}/v1/auth/service-token`,
-                payload: { username: 'erickwendel', password: '123123', adminSuperSecret: ADMIN_SUPER_SECRET },
+                payload: { username: 'joaosilva', password: '123123', adminSuperSecret: ADMIN_SUPER_SECRET },
             })
             const { serviceToken } = await tokenRes.json()
             const serviceAuthHeaders = { Authorization: `Bearer ${serviceToken}` }
@@ -178,7 +178,7 @@ describe('API Workflow', () => {
             const res = await _testServer.inject({
                 method: 'POST',
                 url: `${_testServerAddress}/v1/auth/login`,
-                payload: { username: 'erickwendel', password: '123123' },
+                payload: { username: 'joaosilva', password: '123123' },
             })
             deepStrictEqual(res.statusCode, 200)
             const result = await res.json()
@@ -289,7 +289,7 @@ describe('API Workflow', () => {
 
         it('given 5 different customers it should have valid list', async () => {
             const customers = [
-                { name: 'Erick Wendel', phone: '123456789' },
+                { name: 'João Silva', phone: '123456789' },
                 { name: 'Ana Neri', phone: '123456789' },
                 { name: 'Shrek de Souza', phone: '123456789' },
                 { name: 'Nemo de Oliveira', phone: '123456789' },

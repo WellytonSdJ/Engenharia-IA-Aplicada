@@ -4,7 +4,7 @@ import { REQUESTS_PER_MINUTE } from './config.js'
 // Em produção estas credenciais viriam de um banco de dados ou vault.
 // Hardcoded aqui para simplificar o exercício de aprender os conceitos de auth.
 export const authUsers = [{
-    username: 'erickwendel',
+    username: 'joaosilva',
     password: '123123',
     role: 'admin',
 },

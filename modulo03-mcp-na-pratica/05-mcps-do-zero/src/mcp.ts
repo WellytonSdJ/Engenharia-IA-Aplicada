@@ -4,7 +4,7 @@ import { z } from 'zod/v3'
 import { decrypt, encrypt } from "./service.ts";
 
 export const server = new McpServer({
-    name: '@erickwendel/ciphersuite-mcp',
+    name: 'ciphersuite-mcp',
     version: '0.0.1'
 })
 

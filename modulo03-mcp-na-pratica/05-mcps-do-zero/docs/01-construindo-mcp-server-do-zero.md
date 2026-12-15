@@ -9,7 +9,7 @@ Todo o servidor gira em torno de uma instância de `McpServer`, do SDK oficial `
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 
 export const server = new McpServer({
-    name: '@erickwendel/ciphersuite-mcp',
+    name: 'ciphersuite-mcp',
     version: '0.0.1'
 })
 ```

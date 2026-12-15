@@ -103,7 +103,7 @@ src/
 │   ├── openrouterService.ts           # ChatOpenAI (OpenRouter) + modelo safeguard + agente MCP
 │   └── mcpService.ts                  # MultiServerMCPClient com servidor filesystem
 data/
-└── users.json                         # Base de usuários: erickwendel (admin), ananeri (member)
+└── users.json                         # Base de usuários: joaosilva (admin), ananeri (member)
 prompts/
 ├── system.txt                         # System prompt (idêntico nos dois modos)
 ├── guardrails.txt                     # Prompt do modelo safeguard (analisa injeção)
@@ -117,7 +117,7 @@ prompts/
 
 ```json
 {
-  "erickwendel": { "role": "admin", "permissions": ["read_package", "execute_commands"] },
+  "joaosilva": { "role": "admin", "permissions": ["read_package", "execute_commands"] },
   "ananeri":     { "role": "member", "permissions": [] }
 }
 ```
@@ -188,7 +188,7 @@ node --experimental-strip-types --env-file .env src/index.ts --user ananeri --un
 
 **Admin (sempre funciona):**
 ```bash
-node --experimental-strip-types --env-file .env src/index.ts --user erickwendel --message "What is the version in the package.json?"
+node --experimental-strip-types --env-file .env src/index.ts --user joaosilva --message "What is the version in the package.json?"
 ```
 
 Ou usando os scripts do `package.json`:

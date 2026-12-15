@@ -1,5 +1,5 @@
 export class UserService {
-    #storageKey = 'ew-academy-users';
+    #storageKey = 'academy-users';
 
     async getDefaultUsers() {
         const response = await fetch('./data/users.json');

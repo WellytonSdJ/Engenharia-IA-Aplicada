@@ -1,9 +1,9 @@
 {
-  "erickwendel": {
-    "username": "erickwendel",
+  "joaosilva": {
+    "username": "joaosilva",
     "role": "admin",
     "permissions": ["read_package", "execute_commands"],
-    "displayName": "Erick Wendel"
+    "displayName": "João Silva"
   },
   "ananeri": {
     "username": "ananeri",

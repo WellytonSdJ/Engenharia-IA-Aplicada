@@ -1,7 +1,5 @@
 # CRUD Ops with Node.js, Fastify, and MongoDB using the Node.js Test Runner
 
-![Build Status](https://github.com/ErickWendel/nodejs-fastify-mongodb-crud/workflows/Run%20tests/badge.svg)
-
 ## Description
 
 This project demonstrates how to perform CRUD operations using Node.js with the Fastify framework and MongoDB. It includes unit tests that verify the functionality of the API endpoints and track code coverage.
@@ -15,9 +13,8 @@ This project demonstrates how to perform CRUD operations using Node.js with the 
 
 ### Installation
 
-1. Clone the repository:
+1. Enter the project folder:
    ```bash
-   git clone https://github.com/ErickWendel/nodejs-fastify-mongodb-crud.git
    cd nodejs-fastify-mongodb-crud 
    ```
 

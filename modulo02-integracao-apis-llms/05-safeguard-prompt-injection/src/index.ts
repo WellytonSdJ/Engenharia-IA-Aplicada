@@ -54,14 +54,14 @@ async function main(): Promise<void> {
     if (!username || (!message && !promptPath)) {
       console.error('❌ Error: --user and (--message or --prompt-path) flags are required');
       console.error('Usage: npm run chat -- --user <username> --message "your message" [--unsafe]');
-      console.error('Available users: erickwendel (admin), ananeri (member)');
+      console.error('Available users: joaosilva (admin), ananeri (member)');
       process.exit(1);
     }
     const prompt = message ?? readFileSync(promptPath!, 'utf-8')
     const user = getUser(username);
     if (!user) {
       console.error(`❌ Error: User "${username}" not found`);
-      console.error('Available users: erickwendel (admin), ananeri (member)');
+      console.error('Available users: joaosilva (admin), ananeri (member)');
       process.exit(1);
     }
 

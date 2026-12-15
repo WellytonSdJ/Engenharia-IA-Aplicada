@@ -10,7 +10,7 @@ export async function getServiceToken(): Promise<string> {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      username: 'erickwendel',
+      username: 'joaosilva',
       password: '123123',
       adminSuperSecret: 'AM I THE BOSS?',
     }),

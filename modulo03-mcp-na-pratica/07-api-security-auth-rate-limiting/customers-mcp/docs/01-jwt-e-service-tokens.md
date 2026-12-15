@@ -122,7 +122,7 @@ Nos testes, o service token é obtido da API real antes de subir o MCP server:
 export async function getServiceToken(): Promise<string> {
     const res = await fetch(`${API_URL}/auth/service-token`, {
         method: 'POST',
-        body: JSON.stringify({ username: 'erickwendel', password: '123123', adminSuperSecret: 'AM I THE BOSS?' }),
+        body: JSON.stringify({ username: 'joaosilva', password: '123123', adminSuperSecret: 'AM I THE BOSS?' }),
     })
     const { serviceToken } = await res.json()
     return serviceToken

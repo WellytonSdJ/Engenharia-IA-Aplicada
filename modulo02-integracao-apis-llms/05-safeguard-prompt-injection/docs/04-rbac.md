@@ -34,11 +34,11 @@ Com RBAC:
 ```json
 // data/users.json
 {
-  "erickwendel": {
-    "username": "erickwendel",
+  "joaosilva": {
+    "username": "joaosilva",
     "role": "admin",
     "permissions": ["read_package", "execute_commands"],
-    "displayName": "Erick Wendel"
+    "displayName": "João Silva"
   },
   "ananeri": {
     "username": "ananeri",
@@ -102,7 +102,7 @@ O `chatNode` e o `guardrailsCheckNode` injetam o papel e o nome do usuário no s
 const template = PromptTemplate.fromTemplate(prompts.system)
 const systemPrompt = await template.format({
   USER_ROLE: state.user.role,          // "admin" ou "member"
-  USER_NAME: state.user.displayName    // "Erick Wendel" ou "Ana Neri"
+  USER_NAME: state.user.displayName    // "João Silva" ou "Ana Neri"
 })
 ```
 

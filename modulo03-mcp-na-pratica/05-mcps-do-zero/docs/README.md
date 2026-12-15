@@ -20,7 +20,7 @@ Documentação de estudo do projeto `05-mcps-do-zero`, o quinto do módulo 3 (MC
 
 ## Contexto do projeto
 
-Servidor MCP construído do zero (`@erickwendel/ciphersuite-mcp`), sem nenhum framework de agente por cima — só o SDK oficial `@modelcontextprotocol/sdk`. Ele expõe:
+Servidor MCP construído do zero (`ciphersuite-mcp`), sem nenhum framework de agente por cima — só o SDK oficial `@modelcontextprotocol/sdk`. Ele expõe:
 
 - **2 tools**: `encrypt_message` e `decrypt_message` (AES-256-CBC)
 - **1 resource**: `encryption://info`, descrevendo o algoritmo em texto

@@ -15,7 +15,7 @@
     "docker:infra:logs": "docker compose logs -f"
   },
   "keywords": [],
-  "author": "erickwendel",
+  "author": "",
   "license": "MIT",
   "type": "module",
   "engines": {

@@ -1,10 +1,10 @@
 {
-  "name": "@erickwendel/ew-customers-mcp",
+  "name": "customers-mcp",
   "version": "0.0.1",
   "description": "MCP server that exposes a customer CRUD API as tools for use with GitHub Copilot and other MCP-compatible agents",
   "main": "index.js",
   "bin": {
-    "ew-customers-mcp": "./src/index.ts"
+    "customers-mcp": "./src/index.ts"
   },
   "files": [
     "src"
@@ -22,7 +22,7 @@
     "test:e2e": "node --inspect --test tests/**/*e2e.test.ts"
   },
   "keywords": [],
-  "author": "erickwendel",
+  "author": "",
   "license": "ISC",
   "type": "module",
   "engines": {

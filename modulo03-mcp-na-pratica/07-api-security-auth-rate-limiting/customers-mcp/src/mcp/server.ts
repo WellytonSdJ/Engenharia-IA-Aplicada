@@ -19,7 +19,7 @@ const SERVICE_TOKEN = process.env.SERVICE_TOKEN!
 const service = new CustomerService(BASE_URL, SERVICE_TOKEN);
 
 export const server = new McpServer({
-    name: "@erickwendel/ew-customers-mcp",
+    name: "customers-mcp",
     version: "0.0.1",
 });
 

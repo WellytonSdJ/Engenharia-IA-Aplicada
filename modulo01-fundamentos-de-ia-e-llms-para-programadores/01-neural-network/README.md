@@ -55,7 +55,7 @@ Exemplos do dataset de treino:
 
 | Pessoa | Vetor | Label |
 | --- | --- | --- |
-| Erick | [0.33, 1, 0, 0, 1, 0, 0] | [1, 0, 0] premium |
+| Bruno | [0.33, 1, 0, 0, 1, 0, 0] | [1, 0, 0] premium |
 | Ana | [0, 0, 1, 0, 0, 1, 0] | [0, 1, 0] medium |
 | Carlos | [1, 0, 0, 1, 0, 0, 1] | [0, 0, 1] basic |
 

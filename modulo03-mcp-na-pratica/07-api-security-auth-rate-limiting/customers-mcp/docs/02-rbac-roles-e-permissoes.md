@@ -11,7 +11,7 @@ RBAC (Role-Based Access Control) é o padrão de controlar o que cada usuário p
 ```javascript
 // nodejs-fastify-mongodb-crud/src/auth.js
 export const authUsers = [{
-    username: 'erickwendel',
+    username: 'joaosilva',
     password: '123123',
     role: 'admin',   // pode ler e escrever
 },
