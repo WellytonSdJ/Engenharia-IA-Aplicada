@@ -126,7 +126,15 @@ O `README.md` de cada módulo lista os projetos e os docs. O `README.md` da raiz
 
 - Nada de links, caminhos ou nomes do repositório do curso (`POS_ENGENHARIA_IA`, `engenharia-de-software-com-ia-aplicada`, `modulo04-…-novo`), nem de hashes de commit, "snapshot" ou URLs do autor do curso.
 - Não escreva "como o professor fez no repositório X". Reescreva o conceito com nossas palavras, ancorado no **nosso** código e nas **nossas** specs.
-- Quando o material divergir do roteiro da aula (algo planejado e não implementado), cubra o **conceito** mesmo assim, numa seção 🧪 Exercício ou "o desenho ideal × o que foi feito".
+- Quando o material divergir do roteiro da aula (algo planejado e não implementado), cubra o **conceito** mesmo assim, numa seção 🧪 Exercício escrita como proposta ao leitor, sem dizer que "faltou" ou que "o curso não fez".
+
+### Wiki standalone: sem referências externas a projetos
+
+- O repositório funciona sozinho. Pode dizer que o conteúdo é **do curso**, mas não referencia nem dá créditos a projetos ou pessoas de fora: nada de nome do autor, "projeto/código de referência", "a referência usa X", "equivale à spec NNN do curso", nem textos de que algo "faltou", "foi pulado" ou "não foi implementado ainda".
+- Diferenças em relação ao material viram **decisão de desenho** ou **alternativa** ("uma forma comum é X; aqui usamos Y porque...").
+- Código copiado chega com a autoria neutralizada: `"author"` vazio, pacotes sem o escopo do autor, fixtures com nomes neutros (ex.: `joaosilva`, `@sre.plantao`), sem badges, URLs, `git clone` ou `npx` de repositórios e pacotes do autor. Não versione `refs.txt`, PDFs ou slides do curso. Arquivos `LICENSE` ficam como vieram (o aviso de copyright é exigência legal).
+- Links para a documentação oficial das bibliotecas e ferramentas usadas continuam permitidos.
+- Pulos e deslocamentos de numeração (ex.: a U1 do módulo 04) ficam registrados só aqui e no inventário local, nunca nos docs ou READMEs.
 
 ## Arquivos locais (nunca commitar)
 
